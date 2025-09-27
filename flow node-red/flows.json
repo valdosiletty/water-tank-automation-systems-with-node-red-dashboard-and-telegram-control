@@ -1,0 +1,622 @@
+[
+    {
+        "id": "20fea16dfc60da26",
+        "type": "tab",
+        "label": "TA ",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "menu_cmd",
+        "type": "telegram command",
+        "z": "20fea16dfc60da26",
+        "name": "/menu",
+        "command": "/menu",
+        "description": "",
+        "registercommand": false,
+        "language": "",
+        "bot": "telegram_bot_config",
+        "strict": false,
+        "hasresponse": false,
+        "useregex": false,
+        "removeregexcommand": false,
+        "outputs": 1,
+        "x": 110,
+        "y": 400,
+        "wires": [
+            [
+                "menu_reply"
+            ]
+        ]
+    },
+    {
+        "id": "menu_reply",
+        "type": "function",
+        "z": "20fea16dfc60da26",
+        "name": "Balas /menu",
+        "func": "msg.payload = {\n    chatId: msg.payload.chatId,\n    type: \"message\",\n    content: `📋 *Menu Bot Pengisian Air*\n\n` +\n             `/status- Lihat Ketinggian dan status pompa\n` +\n             `/manual - Aktifkan mode manual\n` +\n             `/pompaon - Nyalakan pompa (manual)\n` +\n             `/pompaoff - Matikan pompa (manual)\n` +\n             `/otomatis - Aktifkan mode otomatis`,\n    options: { parse_mode: \"Markdown\" }\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 380,
+        "wires": [
+            [
+                "7e3397ea84577d63"
+            ]
+        ]
+    },
+    {
+        "id": "7e3397ea84577d63",
+        "type": "telegram sender",
+        "z": "20fea16dfc60da26",
+        "name": "Kirim ke Telegram",
+        "bot": "telegram_bot_config",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 690,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c43946b9697bdae8",
+        "type": "mqtt in",
+        "z": "20fea16dfc60da26",
+        "name": "Ketinggian Air",
+        "topic": "sensor/jarak",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "ce1fda80.1fb018",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 40,
+        "wires": [
+            [
+                "11c2d4b0e052380e",
+                "90ccce07b907cf53"
+            ]
+        ]
+    },
+    {
+        "id": "90ccce07b907cf53",
+        "type": "change",
+        "z": "20fea16dfc60da26",
+        "name": "Simpan Jarak Terbaru",
+        "rules": [
+            {
+                "t": "set",
+                "p": "jarak_terakhir",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "x": 600,
+        "y": 40,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "330e348eb2c52ede",
+        "type": "mqtt in",
+        "z": "20fea16dfc60da26",
+        "name": "Status Pompa",
+        "topic": "sensor/relay",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "ce1fda80.1fb018",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 100,
+        "wires": [
+            [
+                "8c9adcbebb7a9987",
+                "8b254e312f7f5193"
+            ]
+        ]
+    },
+    {
+        "id": "11c2d4b0e052380e",
+        "type": "ui_gauge",
+        "z": "20fea16dfc60da26",
+        "name": "Jarak Air",
+        "group": "e1d697b45a86805a",
+        "order": 1,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Jarak Air (cm)",
+        "label": "cm",
+        "format": "{{value}}",
+        "min": "0",
+        "max": "300",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "50",
+        "seg2": "100",
+        "diff": false,
+        "className": "",
+        "x": 340,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "8c9adcbebb7a9987",
+        "type": "ui_text",
+        "z": "20fea16dfc60da26",
+        "group": "e1d697b45a86805a",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "name": "Status Pompa",
+        "label": "Status Pompa",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 360,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "20854c1068975740",
+        "type": "telegram command",
+        "z": "20fea16dfc60da26",
+        "name": "/status",
+        "command": "/status",
+        "description": "",
+        "registercommand": false,
+        "language": "",
+        "bot": "telegram_bot_config",
+        "strict": false,
+        "hasresponse": false,
+        "useregex": false,
+        "removeregexcommand": false,
+        "outputs": 1,
+        "x": 110,
+        "y": 460,
+        "wires": [
+            [
+                "54065a84bae6d872"
+            ]
+        ]
+    },
+    {
+        "id": "54065a84bae6d872",
+        "type": "function",
+        "z": "20fea16dfc60da26",
+        "name": "Format Status via /status",
+        "func": "var jarak = flow.get(\"jarak_terakhir\") || \"?\";\nvar statusPompa = flow.get(\"status_pompa\") || \"OFF\";\nvar status = statusPompa === \"ON\" ? \"🔛 ON\" : \"🔴 OFF\";\n\nmsg.payload = {\n    chatId: msg.payload.chatId,\n    type: \"message\",\n    content: `🚰 *Monitoring Pompa Otomatis*\\n📏 Ketinggian Air: *${jarak} cm*\\n⚙️ Status Pompa: *${status}*`\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 420,
+        "wires": [
+            [
+                "7e3397ea84577d63"
+            ]
+        ]
+    },
+    {
+        "id": "8b254e312f7f5193",
+        "type": "change",
+        "z": "20fea16dfc60da26",
+        "name": "Simpan Status Pompa",
+        "rules": [
+            {
+                "t": "set",
+                "p": "status_pompa",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "x": 600,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e54ab3905326ec0d",
+        "type": "function",
+        "z": "20fea16dfc60da26",
+        "name": "/start",
+        "func": "if (msg.payload.content === \"/start\") {\n    msg.payload.content = \"Selamat Datang! /menu untuk melihat menu bot pengsian tangki air otomatis!!\";\n    return msg;\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 340,
+        "wires": [
+            [
+                "7e3397ea84577d63"
+            ]
+        ]
+    },
+    {
+        "id": "3cac5d2e0306df23",
+        "type": "telegram receiver",
+        "z": "20fea16dfc60da26",
+        "name": "/start",
+        "bot": "telegram_bot_config",
+        "saveDataDir": "",
+        "filterCommands": false,
+        "x": 110,
+        "y": 340,
+        "wires": [
+            [
+                "e54ab3905326ec0d"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "af5788e0715f7992",
+        "type": "mqtt in",
+        "z": "20fea16dfc60da26",
+        "name": "Mode",
+        "topic": "sensor/mode",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "ce1fda80.1fb018",
+        "nl": false,
+        "rap": false,
+        "rh": 0,
+        "inputs": 0,
+        "x": 330,
+        "y": 140,
+        "wires": [
+            [
+                "8bcd1b01082b9480"
+            ]
+        ]
+    },
+    {
+        "id": "d0641ab865153b6f",
+        "type": "mqtt out",
+        "z": "20fea16dfc60da26",
+        "name": "Set Mode",
+        "topic": "sensor/mode",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "ce1fda80.1fb018",
+        "x": 560,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "f5809d9a794482d6",
+        "type": "mqtt out",
+        "z": "20fea16dfc60da26",
+        "name": "Manual Relay",
+        "topic": "sensor/manual",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "ce1fda80.1fb018",
+        "x": 580,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "a20c8706aafde523",
+        "type": "ui_switch",
+        "z": "20fea16dfc60da26",
+        "name": "Mode Switch",
+        "label": "Mode Otomatis/Manual",
+        "tooltip": "",
+        "group": "e1d697b45a86805a",
+        "order": 4,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "manual",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "otomatis",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": true,
+        "className": "",
+        "x": 350,
+        "y": 200,
+        "wires": [
+            [
+                "d0641ab865153b6f"
+            ]
+        ]
+    },
+    {
+        "id": "6a2d2fa778f0fc3a",
+        "type": "ui_button",
+        "z": "20fea16dfc60da26",
+        "name": "Manual ON",
+        "group": "e1d697b45a86805a",
+        "order": 5,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "Pompa ON",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "green",
+        "className": "",
+        "icon": "fa-play",
+        "payload": "ON",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 350,
+        "y": 240,
+        "wires": [
+            [
+                "f5809d9a794482d6"
+            ]
+        ]
+    },
+    {
+        "id": "10f40a3da51b7ae6",
+        "type": "ui_button",
+        "z": "20fea16dfc60da26",
+        "name": "Manual OFF",
+        "group": "e1d697b45a86805a",
+        "order": 6,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "Pompa OFF",
+        "tooltip": "",
+        "color": "white",
+        "bgcolor": "red",
+        "className": "",
+        "icon": "fa-stop",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 350,
+        "y": 280,
+        "wires": [
+            [
+                "f5809d9a794482d6"
+            ]
+        ]
+    },
+    {
+        "id": "8bcd1b01082b9480",
+        "type": "ui_text",
+        "z": "20fea16dfc60da26",
+        "group": "e1d697b45a86805a",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "name": "Status Mode",
+        "label": "Mode",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 570,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "ceb7c8e1dac98c56",
+        "type": "telegram receiver",
+        "z": "20fea16dfc60da26",
+        "name": "Command Telegram",
+        "bot": "telegram_bot_config",
+        "saveDataDir": "",
+        "filterCommands": false,
+        "x": 150,
+        "y": 520,
+        "wires": [
+            [
+                "4707eb7bee1e6198"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "4707eb7bee1e6198",
+        "type": "function",
+        "z": "20fea16dfc60da26",
+        "name": "Command Kontrol Manual",
+        "func": "let pesan = msg.payload.content;\nlet chatId = msg.payload.chatId;\nlet perintah = pesan.toLowerCase();\n\nlet mqttPayload = null;\nlet topic = null;\nlet balasan = null;\n\nif (perintah === \"/manual\") {\n    mqttPayload = \"manual\";\n    topic = \"sensor/mode\";\n    balasan = \"✅ Mode *MANUAL* berhasil diaktifkan.\";\n} else if (perintah === \"/otomatis\") {\n    mqttPayload = \"otomatis\";\n    topic = \"sensor/mode\";\n    balasan = \"✅ Mode *OTOMATIS* berhasil diaktifkan.\";\n} else if (perintah === \"/pompaon\") {\n    mqttPayload = \"ON\";\n    topic = \"sensor/manual\";\n    balasan = \"💧 Pompa *berhasil dinyalakan* secara manual.\";\n} else if (perintah === \"/pompaoff\") {\n    mqttPayload = \"OFF\";\n    topic = \"sensor/manual\";\n    balasan = \"🛑 Pompa *berhasil dimatikan* secara manual.\";\n} else {\n    return null;\n}\n\nlet mqttMsg = { topic: topic, payload: mqttPayload };\nlet telegramMsg = {\n    payload: {\n        chatId: chatId,\n        type: \"message\",\n        content: balasan,\n        options: { parse_mode: \"Markdown\" }\n    }\n};\n\nreturn [mqttMsg, telegramMsg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 480,
+        "wires": [
+            [
+                "fd6988baf675ccb7"
+            ],
+            [
+                "5af6874afcde7d11"
+            ]
+        ]
+    },
+    {
+        "id": "fd6988baf675ccb7",
+        "type": "mqtt out",
+        "z": "20fea16dfc60da26",
+        "name": "Kirim ke MQTT",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "ce1fda80.1fb018",
+        "x": 680,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "5af6874afcde7d11",
+        "type": "telegram sender",
+        "z": "20fea16dfc60da26",
+        "name": "Balas Telegram",
+        "bot": "telegram_bot_config",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 680,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "55b67b91213c07e5",
+        "type": "remote-access",
+        "z": "20fea16dfc60da26",
+        "confignode": "68861d44e90ae2b9",
+        "name": "",
+        "verbose": 0,
+        "x": 200,
+        "y": 600,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "telegram_bot_config",
+        "type": "telegram bot",
+        "botname": "@TaPengisianAir_bot",
+        "usernames": "",
+        "chatids": "",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": "300",
+        "usesocks": false,
+        "sockshost": "",
+        "socksport": "",
+        "socksusername": "",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "",
+        "localbotport": "",
+        "publicbotport": "",
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
+    },
+    {
+        "id": "ce1fda80.1fb018",
+        "type": "mqtt-broker",
+        "name": "!HiveMQ Broker",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "e1d697b45a86805a",
+        "type": "ui_group",
+        "name": "Monitoring Pompa",
+        "tab": "8ae75f069654b9c7",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "68861d44e90ae2b9",
+        "type": "remote-config",
+        "name": "TA",
+        "host": "localhost",
+        "protocol": "http",
+        "port": "1880",
+        "baseurl": "/ui",
+        "instancehash": "dax72j04y1f4lks62icux799cdcbvnvonvs54vawjdw9zv7mhbi09e89xy5ahmcn",
+        "server": "nodered05.remote-red.com",
+        "region": "sg"
+    },
+    {
+        "id": "8ae75f069654b9c7",
+        "type": "ui_tab",
+        "name": "Dashboard Pompa",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    }
+]
